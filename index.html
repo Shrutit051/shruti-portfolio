@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Shruti Thakur — Portfolio
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+    --ink:#302638;
+    --muted:#706477;
+    --accent:#785397;
+    --line:#e7dced;
+    --pink:#fce7f3;
+    --lav:#f1e8fc;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+}
+
+body {
+    margin:0;
+    background:#fdfbff;
+    color:var(--ink);
+    font:15px/1.8 Inter,Arial,sans-serif;
+}
+
+a {
+    color:var(--accent);
+    text-decoration:none;
+}
+
+a:hover {
+    text-decoration:underline;
+}
+
+a:focus-visible {
+    outline:2px solid var(--accent);
+    outline-offset:5px;
+}
+
+nav {
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:#fdfbfff2;
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px max(5vw,calc((100vw - 1100px)/2));
+    gap:20px;
+}
+
+.logo {
+    font:600 25px 'Playfair Display',Georgia,serif;
+}
+
+.navlinks {
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    font-size:13px;
+}
+
+main {
+    max-width:1100px;
+    margin:auto;
+    padding:0 28px;
+}
+
+section {
+    padding:85px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.hero {
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    align-items:center;
+    gap:65px;
+    min-height:620px;
+    position:relative;
+}
+
+.hero:before {
+    content:'';
+    position:absolute;
+    inset:20px -20px;
+    z-index:-1;
+    background:radial-gradient(ellipse at 80% 40%,#f5e4f8,transparent 65%);
+}
+
+.eyebrow {
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+}
+
+h1,h2,h3 {
+    font-family:'Playfair Display',Georgia,serif;
+    font-weight:500;
+    line-height:1.15;
+    margin:15px 0;
+}
+
+h1 {
+    font-size:clamp(65px,9vw,108px);
+    letter-spacing:-4px;
+}
+
+h2 {
+    font-size:clamp(35px,5vw,54px);
+}
+
+h3 {
+    font-size:clamp(26px,4vw,39px);
+}
+
+p {
+    color:var(--muted);
+    max-width:680px;
+}
+
+.lead {
+    font-size:19px;
+}
+
+.actions {
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:28px;
+}
+
+.btn {
+    display:inline-block;
+    border:1px solid #bca5d0;
+    border-radius:30px;
+    padding:10px 22px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.primary {
+    background:#785397;
+    color:white;
+    border-color:#785397;
+}
+
+.polaroid {
+    background:white;
+    padding:12px 12px 20px;
+    box-shadow:0 15px 45px #67467818;
+    transform:rotate(4deg);
+    border:1px solid var(--line);
+    max-width:330px;
+    margin:auto;
+    width:100%;
+    text-align:center;
+}
+
+.photo {
+    aspect-ratio:4/5;
+    background:linear-gradient(140deg,var(--lav),var(--pink));
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    color:#795f8c;
+    font-size:12px;
+    text-align:center;
+    padding:15px;
+}
+
+.photo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.photo:has(img) {
+    padding:0;
+}
+
+.polaroid small {
+    display:block;
+    margin-top:12px;
+    color:var(--muted);
+    font-family:Georgia,serif;
+    font-style:italic;
+}
+
+.split {
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:55px;
+    align-items:center;
+}
+
+.meta {
+    font-size:12px;
+    color:var(--accent);
+    letter-spacing:.5px;
+}
+
+.project {
+    display:grid;
+    grid-template-columns:55px 1fr 130px;
+    gap:20px;
+    padding:35px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+}
+
+.project:last-child {
+    border:0;
+}
+
+.number {
+    font-family:Georgia,serif;
+    font-size:22px;
+    color:#987cae;
+    padding-top:15px;
+}
+
+.project h3 {
+    margin-top:8px;
+}
+
+.project .btn {
+    justify-self:end;
+    margin-top:12px;
+    white-space:nowrap;
+}
+
+.tags {
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:16px;
+}
+
+.tags span {
+    background:#f1e9f8;
+    border:1px solid #e9ddf1;
+    border-radius:20px;
+    padding:3px 12px;
+    font-size:11px;
+    color:#604a74;
+}
+
+.skills {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.skill {
+    padding:23px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:16px;
+}
+
+.skill strong {
+    font-size:13px;
+}
+
+.skill p {
+    margin:8px 0;
+    font-size:14px;
+}
+
+.gallery {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    margin:30px 0;
+}
+
+.gallery .photo {
+    aspect-ratio:16/10;
+    border-radius:12px;
+}
+
+.gallery article {
+    padding:14px;
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+}
+
+.gallery h3 {
+    font-size:25px;
+}
+
+.contact {
+    text-align:center;
+    background:linear-gradient(120deg,var(--lav),var(--pink));
+    border-radius:25px;
+    margin:55px 0;
+    padding:55px 20px;
+}
+
+.contact p {
+    margin:auto;
+}
+
+.contact .actions {
+    justify-content:center;
+}
+
+footer {
+    text-align:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+@media(max-width:700px) {
+    nav {
+        position:static;
+        align-items:flex-start;
+    }
+
+    .navlinks {
+        gap:8px 14px;
+    }
+
+    .hero,.split {
+        grid-template-columns:1fr;
+        gap:30px;
+    }
+
+    .hero {
+        min-height:auto;
+    }
+
+    section {
+        padding:55px 0;
+    }
+
+    .project {
+        grid-template-columns:32px 1fr;
+        gap:10px;
+    }
+
+    .project .btn {
+        grid-column:2;
+        justify-self:start;
+        margin-top:0;
+    }
+
+    .skills,.gallery {
+        grid-template-columns:1fr;
+    }
+
+    h1 {
+        letter-spacing:-2px;
+    }
+
+    .polaroid {
+        max-width:260px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior:auto;
+    }
+
+}
+
+.gallery article {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+.gallery .photo {
+    width:100%;
+}
+
+.gallery article p {
+    flex:1;
+}
+
+.read-more {
+    margin-top:8px;
+    background:var(--lav);
+}
+
+.read-more:hover {
+    background:var(--pink);
+    text-decoration:none;
+}
+
+.demo-link {
+    margin-top:10px;
+    font-size:13px;
+}
+  </style>
+ </head>
+ <body>
+  <nav>
+   <a class="logo" href="#home">
+    st.
+   </a>
+   <div class="navlinks">
+    <a href="#about">
+     About
+    </a>
+    <a href="#experience">
+     Experience
+    </a>
+    <a href="#projects">
+     Projects
+    </a>
+    <a href="#achievements">
+     Achievements
+    </a>
+    <a href="#contact">
+     Contact
+    </a>
+   </div>
+  </nav>
+  <main>
+   <section class="hero" id="home">
+    <div>
+     <div class="eyebrow">
+      Hello, I'm
+     </div>
+     <h1>
+      Shruti
+      <br/>
+      Thakur
+      <span style="color:#a587bd">
+       .
+      </span>
+     </h1>
+     <p class="lead">
+      Engineer. Developer. Curious mind.
+     </p>
+     <p>
+      Computer engineering student exploring the intersection of software engineering, machine learning and meaningful technology.
+     </p>
+     <div class="actions">
+      <a class="btn primary" href="#projects">
+       Explore my work ↓
+      </a>
+      <a class="btn" href="https://github.com/REPLACE_ME">
+       GitHub ↗
+      </a>
+     </div>
+    </div>
+    <div class="polaroid">
+     <div class="photo" data-photo="portrait.jpg">
+      ✧
+      <br/>
+      01 / Your portrait
+     </div>
+     <small>
+      always curious, always learning.
+     </small>
+    </div>
+   </section>
+   <section id="about">
+    <div class="eyebrow">
+     01 / About me
+    </div>
+    <h2>
+     Building with curiosity.
+    </h2>
+    <p>
+     I enjoy turning complex problems into intuitive software, from full-stack applications to machine learning pipelines. I'm particularly interested in building systems that are useful, maintainable and grounded in real-world needs.
+    </p>
+    <h3 style="font-size:25px">
+     MKSSS’s Cummins College of Engineering for Women, Pune
+    </h3>
+    <p>
+     B.Tech in Computer Engineering · August 2023 – June 2027 · CGPA: 8.7
+    </p>
+   </section>
+   <section id="experience">
+    <div class="eyebrow">
+     02 / Experience
+    </div>
+    <div class="split">
+     <div>
+      <h2>
+       Learning by building.
+      </h2>
+      <h3>
+       Deutsche Bank
+      </h3>
+      <div class="meta">
+       Technology, Data and Innovation Intern · June – July 2026
+      </div>
+      <p>
+       Built a full-stack application from the ground up with React, Spring Boot and SQL, using clean architecture layers for maintainability. Designed intuitive drilldown views to improve data visibility and user experience while collaborating with mentors and senior engineers.
+      </p>
+     </div>
+     <div class="polaroid">
+      <div class="photo" data-photo="internship.jpg">
+       02 / Internship photograph
+      </div>
+      <small>
+       learning in the real world.
+      </small>
+     </div>
+    </div>
+   </section>
+   <section id="projects">
+    <div class="eyebrow">
+     03 / Selected work
+    </div>
+    <h2>
+     Things I've built.
+    </h2>
+    <p>
+     A selection of projects across machine learning, search systems and full-stack engineering.
+    </p>
+    <article class="project">
+     <div class="number">
+      01.
+     </div>
+     <div>
+      <div class="meta">
+       National Quant Finance Olympiad 2026
+      </div>
+      <h3>
+       Implied Volatility Surface Prediction
+      </h3>
+      <p>
+       Reconstructed NIFTY50 options implied volatility surfaces with 30–45% missing data using a five-layer hybrid financial-ML pipeline. Combined XGBoost, LightGBM and SVI parameterization, achieving a reported cross-validated RMSE of 0.65%.
+      </p>
+      <div class="tags">
+       <span>
+        Python
+       </span>
+       <span>
+        XGBoost
+       </span>
+       <span>
+        LightGBM
+       </span>
+       <span>
+        scikit-learn
+       </span>
+       <span>
+        SVI
+       </span>
+      </div>
+     </div>
+     <a class="btn" href="https://github.com/REPLACE_ME/iv-surface">
+      GitHub ↗
+     </a>
+    </article>
+    <article class="project">
+     <div class="number">
+      02.
+     </div>
+     <div>
+      <div class="meta">
+       Citi India Hackathon · 2nd place
+      </div>
+      <h3>
+       Smart Campus Recruiter
+      </h3>
+      <p>
+       Built a semantic candidate–job matching engine using contextual embeddings and cosine similarity for bidirectional recommendations. Used Weaviate HNSW indexing for approximate nearest-neighbor search and PostgreSQL for transactional data.
+      </p>
+      <div class="tags">
+       <span>
+        React
+       </span>
+       <span>
+        Next.js
+       </span>
+       <span>
+        Express.js
+       </span>
+       <span>
+        Weaviate
+       </span>
+       <span>
+        PostgreSQL
+       </span>
+       <span>
+        Hugging Face
+       </span>
+      </div>
+     </div>
+     <a class="btn" href="https://github.com/REPLACE_ME/smart-campus-recruiter">
+      GitHub ↗
+     </a>
+    </article>
+    <article class="project">
+     <div class="number">
+      03.
+     </div>
+     <div>
+      <div class="meta">
+       Full-stack engineering
+      </div>
+      <h3>
+       Campus Collab
+      </h3>
+      <p>
+       Designed a real-time student management suite tested with 50+ simulated users. Integrated Java Servlets, Spring Boot REST APIs, RMI, React and MySQL with Hibernate. Implemented WebSocket chat, AJAX announcements, JPA relationships and security controls.
+      </p>
+      <div class="tags">
+       <span>
+        Java
+       </span>
+       <span>
+        Spring Boot
+       </span>
+       <span>
+        React
+       </span>
+       <span>
+        MySQL
+       </span>
+       <span>
+        WebSocket
+       </span>
+       <span>
+        Hibernate
+       </span>
+      </div>
+     </div>
+     <a class="btn" href="https://github.com/REPLACE_ME/campus-collab">
+      GitHub ↗
+     </a>
+    </article>
+   </section>
+   <section id="skills">
+    <div class="eyebrow">
+     04 / Toolkit
+    </div>
+    <h2>
+     What I work with.
+    </h2>
+    <div class="skills">
+     <div class="skill">
+      <strong>
+       Languages
+      </strong>
+      <p>
+       Java · Python · C · C++ · SQL · HTML · CSS · JavaScript
+      </p>
+     </div>
+     <div class="skill">
+      <strong>
+       Frameworks &amp; libraries
+      </strong>
+      <p>
+       Spring Boot · React.js · Next.js · Express.js · JDBC · Pandas · NumPy · Matplotlib
+      </p>
+     </div>
+     <div class="skill">
+      <strong>
+       Databases
+      </strong>
+      <p>
+       PostgreSQL · Weaviate · MySQL · MongoDB
+      </p>
+     </div>
+     <div class="skill">
+      <strong>
+       Developer tools
+      </strong>
+      <p>
+       Git · GitHub · VS Code · Eclipse · Docker
+      </p>
+     </div>
+    </div>
+   </section>
+   <section id="achievements">
+    <div class="eyebrow">
+     05 / Milestones
+    </div>
+    <h2>
+     Little moments, big milestones.
+    </h2>
+    <div class="gallery">
+     <article>
+      <div class="photo" data-photo="citi.jpg">
+       03 / Citi Hackathon photograph
+      </div>
+      <h3>
+       Citi India Hackathon
+      </h3>
+      <div class="meta">
+       2nd place
+      </div>
+      <p>
+       Built a smart campus recruiter using full-stack development and machine learning.
+      </p>
+      <a class="btn read-more" href="https://lnkd.in/p/d3aaq6dq" rel="noopener noreferrer" target="https://lnkd.in/p/d3aaq6dq">
+       Read more ↗
+      </a>
+     </article>
+     <article>
+      <div class="photo" data-photo="bny.jpg">
+       04 / BNY DataSprint photograph
+      </div>
+      <h3>
+       BNY DataSprint
+      </h3>
+      <div class="meta">
+       2nd place · ₹10,000 cash prize
+      </div>
+      <p>
+       Built a revenue prediction model for enterprise campaign success.
+      </p>
+      <a class="btn read-more" href="https://lnkd.in/p/d-nwigvM" rel="noopener noreferrer" target="https://lnkd.in/p/d-nwigvM">
+       Read more ↗
+      </a>
+     </article>
+
+     <!---->
+     <article>
+      <div class="photo" data-photo="cummins-techtangle.jpg">
+       Cummins India TechTangle(Research Competition) photograph
+      </div>
+      <h3>
+       Cummins India TechTangle(Research Competition)
+      </h3>
+      <div class="meta">
+       2nd place · ₹10,000 cash prize
+      </div>
+      <p>
+       Built a solution to avoid cyberattacks on modern agriculture technology tools
+      </p>
+      <a class="btn read-more" href="https://lnkd.in/p/d-nwigvM" rel="noopener noreferrer" target="https://lnkd.in/p/d-nwigvM">
+       Read more ↗
+      </a>
+     </article>
+     <!---->
+
+     <article>
+      <div class="photo" data-photo="career-catalyst.jpg">
+       BNY Career Catalyst Mentee ’25 photograph
+      </div>
+      <h3>
+       BNY Career Catalyst Mentee ’25
+      </h3>
+      <div class="meta">
+       Career mentoring program · 2025
+      </div>
+      <p>
+       Participated in the BNY Career Catalyst mentoring program.
+      </p>
+      <a class="btn read-more" href="https://lnkd.in/p/dRQ7S34n" rel="noopener noreferrer" target="https://lnkd.in/p/dRQ7S34n">
+       Read more ↗
+      </a>
+     </article>
+
+     <!---->
+     <article>
+      <div class="photo" data-photo="paloti.jpg">
+       Cummins India TechTangle(Research Competition) photograph
+      </div>
+      <h3>
+        HacKronyX Hackathon
+      </h3>
+      <div class="meta">
+       3nd place · ₹20,000 cash prize
+      </div>
+      <p>
+       Built a MERN stack Personalized Learning Pathway Generator an AI-powered system that generates custom learning paths using Collaborative Filtering
+      </p>
+      <a class="btn read-more" href="https://lnkd.in/p/dRfWwtks" rel="noopener noreferrer" target="https://lnkd.in/p/dRfWwtks">
+       Read more ↗
+      </a>
+     </article>
+     <!---->
+
+     <article>
+      <div class="photo" data-photo="infosys.jpg">
+       Infosys Springboard Ideathon ’24 photograph
+      </div>
+      <h3>
+       Infosys Springboard Ideathon ’24
+      </h3>
+      <div class="meta">
+       Winner · August 2024
+      </div>
+      <p>
+       Ideated an ethical AI platform to analyze LLM performance while considering AI credits.
+      </p>
+      <a class="btn read-more" href="https://lnkd.in/p/dRQ7S34n" rel="noopener noreferrer" target="https://lnkd.in/p/dRQ7S34n">
+       Read more ↗
+      </a>
+     </article>
+    </div>
+   </section>
+   <section>
+    <div class="split">
+     <div>
+      <div class="eyebrow">
+       06 / Beyond the code
+      </div>
+      <h2>
+       More than a résumé.
+      </h2>
+      <p>
+       I believe in staying curious, learning from people around me and embracing opportunities to grow — both as an engineer and as a person.
+      </p>
+     </div>
+     <div class="polaroid">
+      <div class="photo" data-photo="personal.jpg">
+       05 / Personal photograph
+      </div>
+      <small>
+       a little more human.
+      </small>
+     </div>
+    </div>
+   </section>
+   <section class="contact" id="contact">
+    <div class="eyebrow">
+     07 / Say hello
+    </div>
+    <h2>
+     Let's connect.
+    </h2>
+    <p>
+     I'm always happy to connect with people who enjoy building, learning and solving interesting problems.
+    </p>
+    <div class="actions">
+     <a class="btn primary" href="https://www.linkedin.com/in/shruti-thakur-432604292/">
+      LinkedIn ↗
+     </a>
+     <a class="btn" href="https://github.com/Shrutit051">
+      GitHub ↗
+     </a>
+     <a class="btn" href="https://leetcode.com/u/REPLACE_ME/">
+      LeetCode ↗
+     </a>
+     <a class="btn" href="mailto:shrutithakur130405@gmail.com">
+      Email ↗
+     </a>
+    </div>
+   </section>
+  </main>
+  <footer>
+   Designed with curiosity &amp; a little lavender · Shruti Thakur
+  </footer>
+  <script>
+   document.querySelectorAll('[data-photo]').forEach(el => {
+        const img = new Image();
+        img.alt = el.textContent.trim();
+        img.onload = () => el.replaceChildren(img);
+        img.src = 'images/' + el.dataset.photo;
+    });
+  </script>
+ </body>
+</html>
